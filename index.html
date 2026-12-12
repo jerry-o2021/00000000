@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>吳卓瑞 Wu Zhuorui | 個人創科與全能履歷檔案 | CS · AI · Engineering Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 經典襯線體 + 現代無襯線體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F7F1E5',
+            paper: '#FCF9F2',
+            ink: '#1E1C1A',
+            muted: '#5C554C',
+            line: '#E2D8C8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #F7F1E5;
+      color: #1E1C1A;
+      background-image: radial-gradient(rgba(92, 85, 76, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 響應式標題流體字級 */
+    .hero-fluid-title {
+      font-size: clamp(1.85rem, 5vw, 3.15rem);
+      line-height: 1.24;
+    }
+
+    /* 手繪水彩筆刷高亮效果 */
+    .watercolor-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .watercolor-highlight::after {
+      content: '';
+      position: absolute;
+      left: -3px;
+      right: -5px;
+      bottom: 3px;
+      height: 44%;
+      background: linear-gradient(90deg, rgba(235, 148, 108, 0.48) 0%, rgba(243, 198, 165, 0.72) 65%, rgba(235, 148, 108, 0.35) 100%);
+      border-radius: 6px 14px 8px 12px;
+      transform: rotate(-1.2deg);
+      z-index: -1;
+    }
+    .watercolor-underline {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .watercolor-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: -6px;
+      bottom: 2px;
+      height: 9px;
+      background: rgba(242, 201, 107, 0.65);
+      border-radius: 99px;
+      transform: rotate(-0.6deg);
+      z-index: -1;
+    }
+
+    /* 手帳螢光筆重點高亮樣式 */
+    .hl-amber {
+      background: linear-gradient(180deg, transparent 48%, rgba(243, 206, 115, 0.68) 48%);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+      color: #1E1C1A;
+    }
+    .hl-peach {
+      background: linear-gradient(180deg, transparent 48%, rgba(243, 198, 165, 0.75) 48%);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+      color: #1E1C1A;
+    }
+    .hl-sage {
+      background: linear-gradient(180deg, transparent 48%, rgba(206, 216, 198, 0.88) 48%);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+      color: #1E1C1A;
+    }
+    .hl-blue {
+      background: linear-gradient(180deg, transparent 48%, rgba(200, 216, 222, 0.88) 48%);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+      color: #1E1C1A;
+    }
+
+    /* 手帳膠帶裝飾 */
+    .washi-tape {
+      background-color: rgba(255, 252, 245, 0.92);
+      border: 1px solid rgba(30, 28, 26, 0.12);
+      box-shadow: 0 2px 8px rgba(30, 28, 26, 0.07);
+      backdrop-filter: blur(4px);
+    }
+
+    /* 拍立得相框質感 */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 8px 8px 16px 8px;
+      border: 1px solid rgba(30, 28, 26, 0.08);
+      box-shadow: 0 10px 25px -5px rgba(30, 28, 26, 0.09), 0 4px 10px -4px rgba(30, 28, 26, 0.05);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    @media (min-width: 640px) {
+      .polaroid-card {
+        padding: 12px 12px 22px 12px;
+      }
+    }
+    @media (hover: hover) {
+      .polaroid-card:hover {
+        transform: translateY(-6px) rotate(0deg) scale(1.02) !important;
+        box-shadow: 0 20px 35px -8px rgba(30, 28, 26, 0.15);
+        z-index: 20;
+      }
+      .editorial-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px -8px rgba(30, 28, 26, 0.08);
+      }
+    }
+
+    /* 編輯風卡片微動效 */
+    .editorial-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    /* 手機抽屜過渡 */
+    #mobile-drawer {
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    /* PDF 匯出 / 列印專屬美化樣式 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background-color: #F7F1E5 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header,
+      .no-print,
+      #archive-modal,
+      #toast {
+        display: none !important;
+      }
+      #full-statement-box {
+        display: block !important;
+      }
+      main {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      section {
+        page-break-inside: auto;
+        margin-bottom: 24px !important;
+      }
+      .editorial-card,
+      .polaroid-card,
+      blockquote {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+      #archive-grid > div {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D97746] selection:text-white overflow-x-hidden">
+
+  <!-- 頂部極簡雜誌導航列 -->
+  <header class="sticky top-0 z-40 bg-[#F7F1E5]/90 backdrop-blur-md border-b border-[#E2D8C8]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- 左側：圓形頭像 + 姓名（吳卓瑞） -->
+      <a href="#top" onclick="closeMobileMenu()" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-[#C86446] text-[#FCF9F2] overflow-hidden flex items-center justify-center font-serif font-bold text-sm sm:text-base shadow-xs group-hover:scale-105 transition-transform">
+          <span id="nav-logo-text">吳</span>
+          <img id="nav-logo-img" src="" alt="吳卓瑞" class="hidden absolute inset-0 w-full h-full object-cover object-top" />
+        </div>
+        <div class="leading-tight truncate">
+          <div class="font-serif font-bold text-sm sm:text-base text-[#1E1C1A] truncate">
+            <span class="lang-zh">吳卓瑞</span>
+            <span class="lang-en hidden">Wu Zhuorui</span>
+          </div>
+          <div class="text-[9px] sm:text-[10px] tracking-widest uppercase text-[#7A7165] font-medium truncate">
+            <span class="lang-zh">計算機 · AI · 工程</span>
+            <span class="lang-en hidden">CS · AI · Engineering</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 桌面端導航連結 -->
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-xs font-medium text-[#5C554C]">
+        <a href="#domains" class="hover:text-[#1E1C1A] transition-colors">
+          <span class="lang-zh">我的領域</span>
+          <span class="lang-en hidden">Domains</span>
+        </a>
+        <a href="#featured" class="hover:text-[#1E1C1A] transition-colors">
+          <span class="lang-zh">C位代表作</span>
+          <span class="lang-en hidden">Featured</span>
+        </a>
+        <a href="#journey" class="hover:text-[#1E1C1A] transition-colors">
+          <span class="lang-zh">成長與陳述</span>
+          <span class="lang-en hidden">Journey &amp; Essay</span>
+        </a>
+        <a href="#archive" class="hover:text-[#1E1C1A] transition-colors">
+          <span class="lang-zh">完整履歷</span>
+          <span class="lang-en hidden">Archive (43)</span>
+        </a>
+        <a href="#life" class="hover:text-[#1E1C1A] transition-colors">
+          <span class="lang-zh">生活收集</span>
+          <span class="lang-en hidden">Life &amp; Lens</span>
+        </a>
+      </nav>
+
+      <!-- 右側功能按鈕（雙語切換 + 匯出 PDF） -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button onclick="toggleLanguage()" aria-label="Switch Language" class="px-3 py-1.5 rounded-full border border-[#D4C8B4] bg-[#FCF9F2] hover:bg-white active:scale-95 text-xs font-medium text-[#1E1C1A] transition-all flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-[#C86446]"></i>
+          <span class="lang-zh">EN</span>
+          <span class="lang-en hidden">繁中</span>
+        </button>
+
+        <button onclick="exportToPDF()" class="px-3.5 py-1.5 rounded-full bg-[#242923] hover:bg-[#363D34] active:scale-95 text-[#FCF9F2] text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer shadow-xs">
+          <i data-lucide="file-down" class="w-3.5 h-3.5 text-[#F3CE73]"></i>
+          <span class="lang-zh">匯出 PDF</span>
+          <span class="lang-en hidden">Export PDF</span>
+        </button>
+
+        <!-- 手機端漢堡選單按鈕 -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2 rounded-full border border-[#D4C8B4] bg-[#FCF9F2] text-[#1E1C1A] active:scale-95 transition-all cursor-pointer">
+          <i id="menu-icon-open" data-lucide="menu" class="w-4 h-4"></i>
+          <i id="menu-icon-close" data-lucide="x" class="w-4 h-4 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機端全寬導航抽屜 -->
+    <div id="mobile-drawer" class="md:hidden max-h-0 opacity-0 overflow-hidden bg-[#FCF9F2] border-b border-[#E2D8C8]">
+      <nav class="px-5 py-4 flex flex-col gap-1 text-sm font-medium text-[#1E1C1A]">
+        <a href="#domains" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#EFE8DA] flex items-center justify-between">
+          <span><span class="lang-zh">01 · 我的領域</span><span class="lang-en hidden">01 · My Domains</span></span>
+          <span class="text-xs text-[#8A7F72]">→</span>
+        </a>
+        <a href="#featured" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#EFE8DA] flex items-center justify-between">
+          <span><span class="lang-zh">02 · C位代表作</span><span class="lang-en hidden">02 · Featured Milestones</span></span>
+          <span class="text-xs text-[#8A7F72]">→</span>
+        </a>
+        <a href="#journey" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#EFE8DA] flex items-center justify-between">
+          <span><span class="lang-zh">03 · 成長軌跡與個人陳述</span><span class="lang-en hidden">03 · Journey &amp; Statement</span></span>
+          <span class="text-xs text-[#8A7F72]">→</span>
+        </a>
+        <a href="#archive" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#EFE8DA] flex items-center justify-between">
+          <span><span class="lang-zh">04 · 完整履歷檔案 (43項)</span><span class="lang-en hidden">04 · Full Archive (43)</span></span>
+          <span class="text-xs text-[#8A7F72]">→</span>
+        </a>
+        <a href="#life" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-[#EFE8DA] flex items-center justify-between">
+          <span><span class="lang-zh">05 · 生活與攝影收集</span><span class="lang-en hidden">05 · Life &amp; Lens</span></span>
+          <span class="text-xs text-[#8A7F72]">→</span>
+        </a>
+        <div class="pt-2 mt-1 border-t border-[#E2D8C8] flex gap-2">
+          <button onclick="closeMobileMenu(); exportToPDF();" class="w-full py-2.5 px-4 rounded-full bg-[#242923] text-[#FCF9F2] text-xs font-medium flex items-center justify-center gap-1.5">
+            <i data-lucide="file-down" class="w-3.5 h-3.5 text-[#F3CE73]"></i>
+            <span class="lang-zh">匯出 PDF</span>
+            <span class="lang-en hidden">Export PDF</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-14 pb-20 sm:pb-28 space-y-20 sm:space-y-28 lg:space-y-32">
+
+    <!-- ==========================================
+         HERO SECTION: 雜誌首屏 + 座右銘 + 拱形大頭像與便利貼（已鎖死尺寸，絕不跑位）
+    ========================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+      <!-- 左側文案區 -->
+      <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-[#6D7B63]">
+          <span class="w-2 h-2 rounded-full bg-[#6D7B63]"></span>
+          <span class="lang-zh">計算機 · AI · 工程 · 2026</span>
+          <span class="lang-en hidden">CS · AI · ENGINEERING · 2026</span>
+        </div>
+
+        <h1 class="font-serif hero-fluid-title font-bold text-[#1E1C1A] tracking-tight">
+          <span class="lang-zh">
+            你好，我是<span class="watercolor-highlight px-1">吳卓瑞</span><br />
+            愛動手，也把想法<span class="watercolor-underline">真正做出來。</span>
+          </span>
+          <span class="lang-en hidden">
+            Hi, I’m <span class="watercolor-highlight px-1">Wu Zhuorui</span>.<br />
+            Curious, hands-on, and <span class="watercolor-underline">bringing ideas to life.</span>
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#5C554C] leading-relaxed max-w-xl">
+          <span class="lang-zh">一個熱愛動手解決問題的高中生，專注於計算機編程、AI 應用與機器人工程實踐。從全國航天機器人賽場到校園 STEAM 科普課堂，我希望用紮實的技術做出真正貼近人需求的系統與工具。</span>
+          <span class="lang-en hidden">A practical, curious high school student focused on Computer Science, AI, and Robotics Engineering. From national aerospace robotics arenas to campus STEAM outreach, I build human-centered technical solutions that solve real problems.</span>
+        </p>
+
+        <!-- 個人座右銘引言框 -->
+        <blockquote class="border-l-2 border-[#C86446] pl-3.5 sm:pl-4 py-1.5 max-w-xl bg-[#FCF9F2]/75 rounded-r-xl pr-3.5 sm:pr-4">
+          <p class="font-serif text-sm sm:text-base font-semibold text-[#2E2A26] leading-relaxed">
+            「君子博學而日參省乎己，則知明而行無過矣。」
+          </p>
+          <footer class="text-[11px] sm:text-xs text-[#7A7165] mt-1">
+            <span class="lang-zh">——《荀子·勸學》｜保持好奇地廣泛學習，每天反思改進</span>
+            <span class="lang-en hidden">“By broad learning and daily self-examination, one gains clarity of mind and acts without error.” — Xunzi</span>
+          </footer>
+        </blockquote>
+
+        <!-- 操作按鈕組 -->
+        <div class="no-print flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <a href="#featured" class="px-4 sm:px-5 py-2.5 rounded-full bg-[#242923] hover:bg-[#383F36] active:scale-95 text-[#FCF9F2] text-xs sm:text-sm font-medium transition-all flex items-center gap-2 shadow-xs">
+            <span class="lang-zh">先看代表項目</span>
+            <span class="lang-en hidden">Featured Projects</span>
+            <span>↓</span>
+          </a>
+          <a href="#journey" class="px-4 sm:px-5 py-2.5 rounded-full border border-[#D4C8B4] bg-[#FCF9F2] hover:bg-white active:scale-95 text-[#1E1C1A] text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+            <span class="lang-zh">閱讀個人陳述</span>
+            <span class="lang-en hidden">Read Personal Statement</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- 4 個精簡關鍵詞膠囊 -->
+        <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E2D8C8] text-[11px] sm:text-xs text-[#5C554C]">
+            <span class="lang-zh">全國航天大賽二等獎</span>
+            <span class="lang-en hidden">National Aerospace 2nd Prize</span>
+          </span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E2D8C8] text-[11px] sm:text-xs text-[#5C554C]">
+            <span class="lang-zh">港澳台專區天宮課堂</span>
+            <span class="lang-en hidden">Tiangong Space Class</span>
+          </span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E2D8C8] text-[11px] sm:text-xs text-[#5C554C]">
+            <span class="lang-zh">數字教育領袖生組長</span>
+            <span class="lang-en hidden">DEP Group Leader</span>
+          </span>
+          <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#FCF9F2] border border-[#E2D8C8] text-[11px] sm:text-xs text-[#5C554C]">
+            <span class="lang-zh">計算機 · AI · 工程</span>
+            <span class="lang-en hidden">CS · AI · Engineering</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 右側：拱形大頭像 + 手帳紙膠帶 + 便利貼（固定寬度 w-[300px] sm:w-[355px]，保證便利貼永遠不跑位） -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="relative w-[300px] sm:w-[355px] shrink-0 mx-auto lg:mx-0 pt-5 pb-9 px-3 sm:px-4">
+          <!-- 背景裝飾細線圓環 -->
+          <div class="hidden sm:block absolute -top-2 right-0 w-44 h-44 rounded-full border border-[#D8CBB8]/60 pointer-events-none"></div>
+
+          <!-- 左上角白色紙膠帶標籤 -->
+          <div class="washi-tape absolute top-1 left-1 sm:left-2 z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-sm -rotate-2 pointer-events-none">
+            <div class="text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase text-[#8A7F72]">PORTRAIT · 2026</div>
+            <div class="font-serif text-[11px] sm:text-xs font-bold text-[#1E1C1A]">
+              <span class="lang-zh">踏實 · 好奇 · 樂於分享</span>
+              <span class="lang-en hidden">Practical · Curious · Empathetic</span>
+            </div>
+          </div>
+
+          <!-- 主體大頭像框 -->
+          <div class="relative bg-white p-2.5 sm:p-3 rounded-tl-[20px] sm:rounded-tl-[24px] rounded-tr-[72px] sm:rounded-tr-[96px] rounded-bl-[20px] sm:rounded-bl-[24px] rounded-br-[20px] sm:rounded-br-[24px] border border-[#DFD4C2] shadow-md">
+            <div class="relative w-full aspect-[4/5] rounded-tl-[14px] sm:rounded-tl-[16px] rounded-tr-[64px] sm:rounded-tr-[86px] rounded-bl-[14px] sm:rounded-bl-[16px] rounded-br-[14px] sm:rounded-br-[16px] bg-[#EFE8DA] overflow-hidden flex flex-col items-center justify-center">
+              <div id="hero-avatar-placeholder" class="text-center p-4 sm:p-6 space-y-2">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#FCF9F2] border border-[#DFD4C2] mx-auto flex items-center justify-center text-[#8A7F72]">
+                  <i data-lucide="user" class="w-6 h-6 sm:w-8 sm:h-8"></i>
+                </div>
+                <p class="font-serif text-xs sm:text-sm font-bold text-[#1E1C1A]">
+                  <span class="lang-zh">吳卓瑞 · 個人形象照</span>
+                  <span class="lang-en hidden">Wu Zhuorui · Portrait</span>
+                </p>
+              </div>
+              <img id="hero-avatar-img" src="" alt="吳卓瑞" class="hidden absolute inset-0 w-full h-full object-cover object-top" />
+            </div>
+          </div>
+
+          <!-- 左下角白色便利貼疊層 -->
+          <div class="washi-tape absolute bottom-1.5 left-0.5 sm:left-0 z-20 px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg -rotate-2 max-w-[188px] sm:max-w-[235px] pointer-events-none">
+            <div class="text-[8px] sm:text-[9px] font-bold tracking-widest uppercase text-[#C86446]">WU ZHUORUI · 吳卓瑞</div>
+            <div class="font-serif text-[11px] sm:text-sm font-bold text-[#1E1C1A] mt-0.5 leading-snug">
+              <span class="lang-zh">計算機 · AI · 工程</span>
+              <span class="lang-en hidden">CS · AI · Engineering</span>
+            </div>
+            <div class="text-[9px] sm:text-[10px] text-[#6E665C] mt-0.5 truncate">
+              <span class="lang-zh">香港一等獎 ×2 · 全國二等獎</span>
+              <span class="lang-en hidden">2× HK 1st · National 2nd</span>
+            </div>
+          </div>
+
+          <!-- 右下角暖黃色手寫標籤 -->
+          <div class="absolute bottom-4 right-0.5 sm:right-0 z-20 bg-[#F3CE73] border border-[#D9B458] px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-sm rotate-2 shadow-sm max-w-[146px] sm:max-w-[180px] pointer-events-none">
+            <div class="text-[8px] sm:text-[9px] font-semibold text-[#5C4918] uppercase">MY GOAL</div>
+            <div class="text-[10px] sm:text-xs font-bold text-[#1E1C1A] leading-snug mt-0.5">
+              <span class="lang-zh">用紮實技術做出有溫度的工具</span>
+              <span class="lang-en hidden">Build human-centered tech tools</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 01: 沒有一個詞，能把我講完
+    ========================================== -->
+    <section id="domains" class="space-y-8 sm:space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end">
+        <div class="lg:col-span-6">
+          <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#7A7165] mb-2">01 · MY DOMAINS</div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#1E1C1A] leading-tight">
+            <span class="lang-zh">沒有一個詞，<br />能把我<span class="text-[#C86446]">講完</span>。</span>
+            <span class="lang-en hidden">No single label<br />defines <span class="text-[#C86446]">everything</span> I do.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="text-xs sm:text-sm text-[#5C554C] leading-relaxed">
+            <span class="lang-zh">這幾年我同時待在寫程式與調試機器人的賽場、校園技術支援團隊、科普講解現場，還有環境科研與人文語言的活動裡。下面這四個區塊是我的真實日常，每一塊都與下方的具體專案和經歷彼此呼應。</span>
+            <span class="lang-en hidden">Over the past few years, I have spent time across robotics and coding arenas, campus IT support teams, science outreach booths, and environmental research. These four areas summarize my daily focus, leading directly into the detailed projects below.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 張莫蘭迪色幾何卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+        <div class="editorial-card relative overflow-hidden rounded-2xl bg-[#F3C6A5] border border-[#DFB08E] p-5 sm:p-6 flex flex-col justify-start">
+          <svg class="absolute -top-6 -right-6 w-28 sm:w-32 h-28 sm:h-32 text-[#1E1C1A]/[0.08] pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <div class="flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-[#5C3A22] pb-3.5 border-b border-[#1E1C1A]/10">
+            <span>01</span>
+            <span>AEROSPACE &amp; ROBOTICS</span>
+          </div>
+          <div class="pt-4 space-y-2.5">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-[#1E1C1A] leading-snug">
+              <span class="lang-zh">航天與機器人創科</span>
+              <span class="lang-en hidden">Aerospace &amp; Robotics</span>
+            </h3>
+            <p class="text-xs text-[#3D2818] leading-relaxed">
+              <span class="lang-zh">主責星礦探測機器人的嵌入式編程與硬體架構調試，兩度奪得香港青少年航天創新大賽一等獎，並代表香港出戰全國總決賽斬獲二等獎及 AI 大賽三等獎。</span>
+              <span class="lang-en hidden">Led embedded coding and hardware debugging for Star-Ore robots—winning two HK 1st Prizes, National Finals 2nd Prize in Aerospace Innovation, and 3rd Prize in National Youth AI.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-card relative overflow-hidden rounded-2xl bg-[#CED8C6] border border-[#B7C4AE] p-5 sm:p-6 flex flex-col justify-start">
+          <svg class="absolute -top-6 -right-6 w-28 sm:w-32 h-28 sm:h-32 text-[#1E1C1A]/[0.08] pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <div class="flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-[#434F3C] pb-3.5 border-b border-[#1E1C1A]/10">
+            <span>02</span>
+            <span>STEAM OUTREACH</span>
+          </div>
+          <div class="pt-4 space-y-2.5">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-[#1E1C1A] leading-snug">
+              <span class="lang-zh">科普轉化與互動設計</span>
+              <span class="lang-en hidden">Science Outreach &amp; UX</span>
+            </h3>
+            <p class="text-xs text-[#2F382A] leading-relaxed">
+              <span class="lang-zh">受邀參加港澳台專區「天宮課堂」，並在馬錦燦小學 STEAM Day 與開放日中，把艱深的代碼與硬體參數拆解成生活化例子與互動遊戲，讓低年級學生也能輕鬆玩懂科學。</span>
+              <span class="lang-en hidden">Joined the Tiangong Space Class and led interactive demos at Primary STEAM Days—translating complex hardware parameters and coding logic into playful, intuitive experiences for younger learners.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-card relative overflow-hidden rounded-2xl bg-[#C8D8DE] border border-[#B0C3CA] p-5 sm:p-6 flex flex-col justify-start">
+          <svg class="absolute -top-6 -right-6 w-28 sm:w-32 h-28 sm:h-32 text-[#1E1C1A]/[0.08] pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <div class="flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-[#3C4E54] pb-3.5 border-b border-[#1E1C1A]/10">
+            <span>03</span>
+            <span>CAMPUS IT &amp; TEAMWORK</span>
+          </div>
+          <div class="pt-4 space-y-2.5">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-[#1E1C1A] leading-snug">
+              <span class="lang-zh">校園數位支援與團隊協作</span>
+              <span class="lang-en hidden">Campus IT &amp; Coordination</span>
+            </h3>
+            <p class="text-xs text-[#29363B] leading-relaxed">
+              <span class="lang-zh">擔任數字教育領袖生（DEP）組長、IT 領袖生副隊長、數學科科長及兩年班長，統籌學校開放日、北區中學聯校展覽及重要嘉賓訪校的現場技術與接待支援。</span>
+              <span class="lang-en hidden">Served as DEP Group Leader, IT Prefects Vice Captain, Math Head Prefect, and two-year Class Monitor—coordinating Open Days, joint-school exhibitions, and campus technical support.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-card relative overflow-hidden rounded-2xl bg-[#F6E096] border border-[#E0C87B] p-5 sm:p-6 flex flex-col justify-start">
+          <svg class="absolute -top-6 -right-6 w-28 sm:w-32 h-28 sm:h-32 text-[#1E1C1A]/[0.08] pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <div class="flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-[#5C4E1F] pb-3.5 border-b border-[#1E1C1A]/10">
+            <span>04</span>
+            <span>CROSS-DISCIPLINARY</span>
+          </div>
+          <div class="pt-4 space-y-2.5">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-[#1E1C1A] leading-snug">
+              <span class="lang-zh">環境科研與跨領域嘗試</span>
+              <span class="lang-en hidden">Bio-Research &amp; Humanities</span>
+            </h3>
+            <p class="text-xs text-[#3D3416] leading-relaxed">
+              <span class="lang-zh">參與教大重金屬生物吸附實驗、中大育養珊瑚計劃與「電凝淨塑系統」（入圍香港創科展）；同時活躍於普通話詩詞獨誦（兩屆優良）、經濟圖表設計及射箭學會。</span>
+              <span class="lang-en hidden">Explored heavy-metal biosorption (EdUHK), CUHK Coral Nursery, and microplastic purification (HK Science Fair finalist), alongside Putonghua verse speaking (Merit), infographics, and archery.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 02: 雙 C 位代表項目（星礦探測機器人 + 港澳台專區天宮課堂）
+    ========================================== -->
+    <section id="featured" class="space-y-8 sm:space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+        <div>
+          <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#C86446] mb-2">02 · FEATURED MILESTONES</div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#1E1C1A] leading-tight">
+            <span class="lang-zh">從賽場到太空課堂：<br />兩個最難忘的起點。</span>
+            <span class="lang-en hidden">From Robotics Arena to Space Class:<br />Two Defining Milestones.</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- C 位 1：星礦探測機器人挑戰賽 -->
+        <article class="editorial-card bg-[#FCF9F2] rounded-2xl border border-[#DFD4C2] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-video w-full bg-[#EFE8DA] border-b border-[#DFD4C2] overflow-hidden flex items-center justify-center">
+              <div id="c1-placeholder" class="text-center p-5 sm:p-6 space-y-2">
+                <i data-lucide="cpu" class="w-7 h-7 sm:w-8 sm:h-8 text-[#C86446]/70 mx-auto"></i>
+                <p class="text-[11px] sm:text-xs font-medium text-[#6E665C]">
+                  <span class="lang-zh">星礦探測機器人硬體特寫與比賽現場</span>
+                  <span class="lang-en hidden">Star-Ore Exploration Robot &amp; Competition</span>
+                </p>
+              </div>
+              <img id="c1-img" src="" alt="星礦探測機器人" class="hidden absolute inset-0 w-full h-full object-cover" />
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-3.5 sm:space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#F3C6A5]/60 text-[#5C3A22] border border-[#DFB08E] text-[11px] sm:text-xs font-semibold">
+                  <span class="lang-zh">兩次香港一等獎 · 全國總決賽二等獎及三等獎</span>
+                  <span class="lang-en hidden">2× HK 1st Prizes · National 2nd &amp; 3rd Prizes</span>
+                </span>
+              </div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">
+                <span class="lang-zh">全國青少年航天創新大賽 — 星礦探測機器人挑戰賽</span>
+                <span class="lang-en hidden">National Youth Aerospace Innovation Competition — Star-Ore Robot</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-[#5C554C] leading-relaxed">
+                <span class="lang-zh">在團隊中主責<strong class="text-[#1E1C1A] font-semibold">嵌入式控制編程與機器人硬體系統整合</strong>，設計感測器避障、路徑規劃與採樣機構執行邏輯。從第四屆到第五屆連續奪得香港區一等獎，並代表香港出戰全國總決賽，與全國各地優秀隊伍同場競技並斬獲全國二等獎。</span>
+                <span class="lang-en hidden">Led <strong class="text-[#1E1C1A] font-semibold">embedded control programming and hardware integration</strong>, developing sensor-based navigation and sampling logic. Won two consecutive First Prizes in Hong Kong and earned National Second Prize at the National Finals.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-7 pb-5 sm:pb-6 pt-1 flex flex-wrap gap-1.5 sm:gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-[#F2ECE0] text-[#5C554C] text-[11px] sm:text-xs">嵌入式編程 / Embedded Coding</span>
+            <span class="px-2.5 py-1 rounded-md bg-[#F2ECE0] text-[#5C554C] text-[11px] sm:text-xs">硬體與感測器 / Hardware</span>
+            <span class="px-2.5 py-1 rounded-md bg-[#F2ECE0] text-[#5C554C] text-[11px] sm:text-xs">現場調試 / Field Debugging</span>
+          </div>
+        </article>
+
+        <!-- C 位 2：港澳台專區天宮課堂 -->
+        <article class="editorial-card bg-[#FCF9F2] rounded-2xl border border-[#DFD4C2] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-video w-full bg-[#EFE8DA] border-b border-[#DFD4C2] overflow-hidden flex items-center justify-center">
+              <div id="c2-placeholder" class="text-center p-5 sm:p-6 space-y-2">
+                <i data-lucide="orbit" class="w-7 h-7 sm:w-8 sm:h-8 text-[#6D7B63]/80 mx-auto"></i>
+                <p class="text-[11px] sm:text-xs font-medium text-[#6E665C]">
+                  <span class="lang-zh">港澳台專區「天宮課堂」現場參與</span>
+                  <span class="lang-en hidden">Tiangong Class (HK &amp; Macao Special Area)</span>
+                </p>
+              </div>
+              <img id="c2-img" src="" alt="天宮課堂" class="hidden absolute inset-0 w-full h-full object-cover" />
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-3.5 sm:space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 sm:px-3 py-1 rounded-full bg-[#CED8C6]/70 text-[#2F382A] border border-[#B7C4AE] text-[11px] sm:text-xs font-semibold">
+                  <span class="lang-zh">學校推薦代表 · 國家級太空科普課堂</span>
+                  <span class="lang-en hidden">School Representative · Live Space Lecture</span>
+                </span>
+              </div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">
+                <span class="lang-zh">「天宮課堂」太空授課活動（港澳台專區）</span>
+                <span class="lang-en hidden">Tiangong Class Live Space Lecture (HK &amp; Macao Special Area)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-[#5C554C] leading-relaxed">
+                <span class="lang-zh">獲學校推薦作為代表參加港澳台專區「天宮課堂」，即時連線中國空間站觀看航天員演示微重力物理實驗。這次難忘的經歷讓我深刻體會到：<strong class="text-[#1E1C1A] font-semibold">好的科學傳播與技術應用一定要生動、直觀且能打動人心</strong>，也啟發了我設計以人為本科技工具的志向。</span>
+                <span class="lang-en hidden">Invited as a school representative to join the Tiangong Class live link with astronauts aboard the Chinese Space Station. Watching microgravity experiments live showed me that <strong class="text-[#1E1C1A] font-semibold">vivid, clear communication</strong> is essential for impactful technology and science education.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-7 pb-5 sm:pb-6 pt-1 flex flex-wrap gap-1.5 sm:gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-[#F2ECE0] text-[#5C554C] text-[11px] sm:text-xs">航天科普 / Space Outreach</span>
+            <span class="px-2.5 py-1 rounded-md bg-[#F2ECE0] text-[#5C554C] text-[11px] sm:text-xs">人本設計啟發 / User-Centered</span>
+            <span class="px-2.5 py-1 rounded-md bg-[#F2ECE0] text-[#5C554C] text-[11px] sm:text-xs">現場同步實驗 / Live Link</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 03: 成長時間軸 + 黃色便利貼 + 單張完整五段式個人陳述
+    ========================================== -->
+    <section id="journey" class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5 sm:space-y-6">
+        <div>
+          <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#7A7165] mb-2">03 · NON-LINEAR GROWTH</div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#1E1C1A] leading-tight">
+            <span class="lang-zh">方向不是突然找到的，<br />是我一段一段<br />走出來的。</span>
+            <span class="lang-en hidden">Direction wasn’t found overnight—I walked it step by step.</span>
+          </h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#5C554C] leading-relaxed">
+          <span class="lang-zh">從最初單純喜歡寫程式、做機器人，到後來在服務與科普中學會站在使用者的角度思考，每一步經歷都慢慢拼出了我想在大學修讀「計算機 · AI · 工程」相關領域的清晰藍圖。</span>
+          <span class="lang-en hidden">From loving coding and robotics to learning how to design from a user's perspective, every step shaped my goal to pursue Computer Science, AI, and Engineering at university.</span>
+        </p>
+
+        <div class="bg-[#F3CE73] border border-[#D9B458] rounded-xl p-4 sm:p-5 shadow-xs -rotate-1 max-w-md">
+          <p class="font-serif text-xs sm:text-sm font-medium text-[#1E1C1A] leading-relaxed">
+            <span class="lang-zh">「就算還沒有人走同一條路，甚至有人不認可時，我還是選擇相信自己的判斷，往下一步走去。」</span>
+            <span class="lang-en hidden">“Even when no one else has walked the exact same path yet, I still choose to trust my judgment and take the next step forward.”</span>
+          </p>
+        </div>
+
+        <button onclick="toggleFullStatement()" class="no-print px-4 py-2 rounded-full border border-[#D4C8B4] bg-[#FCF9F2] hover:bg-white active:scale-95 text-xs font-medium text-[#1E1C1A] transition-all inline-flex items-center gap-2 cursor-pointer shadow-2xs">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#C86446]"></i>
+          <span class="lang-zh" id="btn-text-zh">收起完整個人自我介紹</span>
+          <span class="lang-en hidden" id="btn-text-en">Collapse Personal Statement</span>
+        </button>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <div id="full-statement-box" class="bg-[#FCF9F2] rounded-2xl border border-[#DFD4C2] p-5 sm:p-7 space-y-4 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8DEC8] pb-3">
+            <span class="font-serif font-bold text-sm sm:text-base text-[#1E1C1A]">
+              <span class="lang-zh">完整個人陳述 · Personal Statement</span>
+              <span class="lang-en hidden">Complete Personal Statement</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-2 text-[10px] font-medium text-[#6E665C]">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-[#F3CE73]"></span><span class="lang-zh">核心理念</span><span class="lang-en hidden">Values</span></span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-[#F3C6A5]"></span><span class="lang-zh">獎項里程碑</span><span class="lang-en hidden">Awards</span></span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-[#CED8C6]"></span><span class="lang-zh">服務反思</span><span class="lang-en hidden">Growth</span></span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-[#C8D8DE]"></span><span class="lang-zh">升學藍圖</span><span class="lang-en hidden">Goals</span></span>
+            </div>
+          </div>
+
+          <div class="lang-zh space-y-3.5 text-xs sm:text-sm text-[#3D3730] leading-[1.9]">
+            <p>我是一個充滿好奇心、主動且注重實踐的高中學生，熱衷於探索新科技並與他人分享知識。在學術成績之外，我最大的優勢在於<span class="hl-amber">動手解決問題的能力、數位創科應用以及良好的跨群體溝通技巧</span>。我非常重視<span class="hl-amber">「同理心」、「普及化」與以人為本</span>的教育價值觀，深信科技不應停留在深奧、令人畏懼或遙不可及的層面，而是應該貼近人的實際需求，激發更多青少年對科學的好奇心。</p>
+            <p>我對 STEAM 創科的熱情在多項競賽與大型科學活動中得到了深化。在「香港青少年航天創新大賽」中，我榮獲<span class="hl-peach">兩次香港區一等獎</span>，並代表香港出戰全國賽，在與全國優秀學子的交流中斬獲<span class="hl-peach">全國二等獎及三等獎</span>；同時也在 AI x HK OpenCup 2025 中獲得獎項。其中最深刻的里程碑是受邀參加<span class="hl-peach">「港澳專區天宮課堂」</span>，現場連線中國空間站觀看航天員演示微重力實驗。這次難忘的體驗讓我近距離感受到了航天科學的魅力，也讓我深刻體會到：<span class="hl-amber">好的科學傳播一定要生動、清晰且能打動人心</span>。</p>
+            <p>除了比賽，擔任<span class="hl-sage">數字教育領袖生（DEP）組長及資訊科技領袖生副隊長</span>的經歷，培養了我的團隊領導力與服務精神。在小學 STEAM Day 和學校開放日中，我負責向小學生及訪客解說互動創科項目與機器人演示。起初，我習慣使用繁複的專業術語、硬體參數和代碼邏輯，導致低年級學生眼神迷茫。意識到問題後，我主動向老師請教如何用<span class="hl-sage">通俗生動的語言及生活化例子拆解難懂概念</span>，並在展示中加入互動遊戲與手作問答體驗，成功將抽象原理轉化為趣味學習，學會了<span class="hl-sage">站在學習者的角度思考</span>。</p>
+            <p>這些實踐經驗驅使我渴望在大學修讀<span class="hl-blue">計算機、AI 與工程創新</span>相關的專業。我非常期待能進入大學這一充滿活力的學術殿堂，系統化地學習<span class="hl-blue">軟體應用、人工智慧、互動媒體與工程系統設計</span>。我希望能學會如何將前沿科技與有效設計深度融合，為未來的課堂與真實應用環境設計出真正有影響力的方案。大學的專業培養將是我將創科熱情轉化為專業能力的最佳平台。</p>
+            <p>展望未來，我的短期目標是在大學取得優異的學術成績，積極參與校園創科與研發項目，並為中小學及日常場景開發出<span class="hl-blue">使用者友善的智慧工具</span>。長遠而言，我立志成為一名兼顧技術與溫度的<span class="hl-amber">工程師與科技開發者</span>。我希望結合 AI、機器人與互動硬體，打造低門檻且趣味十足的應用工具，讓更多青少年體驗到科學探究的樂趣。</p>
+          </div>
+
+          <div class="lang-en hidden space-y-3.5 text-xs sm:text-sm text-[#3D3730] leading-[1.9]">
+            <p>I am a curious, proactive, and practical high school student who always enjoys exploring new technology and sharing knowledge with others. Beyond my academic achievements in school, my primary strengths lie in <span class="hl-amber">hands-on problem-solving, digital creativity, and effective interpersonal communication</span>. I strongly value <span class="hl-amber">empathy, accessibility, and user-centered thinking</span> in education. I firmly believe that technology should serve people's real needs and inspire young minds rather than remaining distant, intimidating, or overly complicated.</p>
+            <p>My passion for STEAM innovation has been deepened through key experiences in various competitions and science events. In the Hong Kong Youth Aerospace Innovation Competition, I was honored to win <span class="hl-peach">two First Prizes in Hong Kong</span> and subsequently earned a <span class="hl-peach">Second Prize and a Third Prize in the National Competition</span> after competing with outstanding students nationwide. I also received a Merit Award in AI x HK OpenCup 2025. Another defining milestone was being invited to join the <span class="hl-peach">Tiangong Class (Hong Kong &amp; Macao Special Area)</span>, where I watched astronauts perform microgravity experiments live from the Chinese Space Station. This unforgettable experience opened my eyes to aerospace science and convinced me that <span class="hl-amber">effective science communication must be vivid, clear, and inspiring for all learners</span>.</p>
+            <p>Beyond competitions, serving as the <span class="hl-sage">Group Leader of Digital Education Leaders (DEP) and Vice Captain of IT Leaders</span> offered me valuable leadership experience. During Primary School STEAM Days and school Open Days, I volunteered to demonstrate interactive science projects and robotics to visitors and younger students. At first, I relied too heavily on complex technical jargon, hardware parameters, and coding logic, which left primary school students feeling confused. Realizing this issue, I took the initiative to ask my teachers for advice on <span class="hl-sage">breaking down difficult concepts into plain, lively language with relatable everyday examples</span>. I then added interactive games and hands-on Q&amp;A sessions, successfully transforming abstract principles into fun learning experiences.</p>
+            <p>These practical experiences have driven my strong passion to apply for university programmes in <span class="hl-blue">Computer Science, AI, and Engineering</span>. I am truly enthusiastic about joining a vibrant university community where I can systematically study <span class="hl-blue">software applications, artificial intelligence, interactive media, and modern engineering design</span>. I want to learn how to seamlessly combine technical tools with human-centered design to create impactful solutions for future classrooms and real-world environments. University study will provide me with the ideal academic environment and professional guidance to elevate my personal passion into genuine expertise.</p>
+            <p>Looking ahead, my short-term goal is to achieve strong academic performance at university, collaborate actively on innovative campus technology projects, and design <span class="hl-blue">user-friendly software and educational tools</span>. In the long term, I aspire to become a dedicated <span class="hl-amber">Engineer and Tech Innovator</span>. I hope to combine AI, robotics, and interactive hardware to build accessible learning programs and tools that empower the next generation, making scientific exploration fun, inspiring, and achievable for all.</p>
+          </div>
+        </div>
+
+        <!-- 垂直時間軸 -->
+        <div class="relative pl-8 sm:pl-10 space-y-4 sm:space-y-5 before:content-[''] before:absolute before:left-[12px] sm:before:left-[15px] before:top-4 before:bottom-4 before:w-[1px] before:bg-[#D4C8B4]">
+          <div class="relative bg-[#FCF9F2] rounded-2xl border border-[#E2D8C8] p-4 sm:p-5">
+            <span class="absolute -left-8 sm:-left-10 top-4 sm:top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#FCF9F2] border border-[#C8BBA6] flex items-center justify-center text-[10px] sm:text-[11px] font-bold text-[#5C554C]">01</span>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#7A7165] mb-1">
+              <span>S4 · 2023–2024</span>
+              <span class="uppercase tracking-wider">Robotics &amp; Class Service</span>
+            </div>
+            <h4 class="font-serif font-bold text-sm sm:text-base text-[#1E1C1A]">
+              <span class="lang-zh">初探航天機器人與編程賽場</span>
+              <span class="lang-en hidden">First Steps in Aerospace Robotics &amp; Coding</span>
+            </h4>
+            <p class="text-xs text-[#5C554C] mt-1.5 leading-relaxed">
+              <span class="lang-zh">獲第四屆全國青少年航天創新大賽（星礦探測機器人）香港區一等獎、APAI Python 及 iCode 太空探險三等獎；擔任中四班長並加入育養珊瑚校園計劃。</span>
+              <span class="lang-en hidden">Won 1st Prize in 4th Youth Aerospace Innovation Competition (HK), 3rd Prizes in APAI Python &amp; iCode Space Exploration; served as S4 Class Monitor and joined Coral Nursery Programme.</span>
+            </p>
+          </div>
+
+          <div class="relative bg-[#FCF9F2] rounded-2xl border border-[#E2D8C8] p-4 sm:p-5">
+            <span class="absolute -left-8 sm:-left-10 top-4 sm:top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#FCF9F2] border border-[#C8BBA6] flex items-center justify-center text-[10px] sm:text-[11px] font-bold text-[#5C554C]">02</span>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#7A7165] mb-1">
+              <span>S5 · 2024–2025</span>
+              <span class="uppercase tracking-wider">Cross-Disciplinary &amp; Leadership</span>
+            </div>
+            <h4 class="font-serif font-bold text-sm sm:text-base text-[#1E1C1A]">
+              <span class="lang-zh">跨領域嘗試與校園團隊協作</span>
+              <span class="lang-en hidden">Cross-Disciplinary Exploration &amp; Campus Service</span>
+            </h4>
+            <p class="text-xs text-[#5C554C] mt-1.5 leading-relaxed">
+              <span class="lang-zh">出任資訊科技領袖生副隊長及數學科服務生科長；參加三菱電機綠續創科盃、微信小程式、VR 設計、普通話演講朗誦，並隨團赴貴州及廈門進行科創文化考察。</span>
+              <span class="lang-en hidden">Served as IT Prefect Vice Captain &amp; Math Head Prefect; competed in Green Innovation, WeChat Mini Program, VR Design, and Putonghua Speech; joined Guizhou &amp; Xiamen study tours.</span>
+            </p>
+          </div>
+
+          <div class="relative bg-[#FCF9F2] rounded-2xl border border-[#E2D8C8] p-4 sm:p-5">
+            <span class="absolute -left-8 sm:-left-10 top-4 sm:top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#FCF9F2] border border-[#C86446] flex items-center justify-center text-[10px] sm:text-[11px] font-bold text-[#C86446]">03</span>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#7A7165] mb-1">
+              <span>S5–S6 · 2025–2026</span>
+              <span class="uppercase tracking-wider">National Finals &amp; Tech Vision</span>
+            </div>
+            <h4 class="font-serif font-bold text-sm sm:text-base text-[#1E1C1A]">
+              <span class="lang-zh">全國賽突破、天宮課堂與人本設計覺醒</span>
+              <span class="lang-en hidden">National Finals, Tiangong Class &amp; User-Centered Vision</span>
+            </h4>
+            <p class="text-xs text-[#5C554C] mt-1.5 leading-relaxed">
+              <span class="lang-zh">再奪第五屆香港航天大賽一等獎並於全國總決賽獲二等獎；獲首屆全國 AI 大賽三等獎、Samsung Solve for Tomorrow Merit Award；受邀參與港澳台專區天宮課堂；擔任 DEP 組長及 5B 班長，確立「以人為本」的計算機、AI 與工程方向。</span>
+              <span class="lang-en hidden">Won 5th HK Aerospace 1st Prize &amp; National Finals 2nd Prize, National AI 3rd Prize, Samsung Solve for Tomorrow Merit Award; joined Tiangong Class; led Primary STEAM Day demos as DEP Group Leader, shaping my CS, AI &amp; Engineering vision.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 04: 完整獨立履歷與獎項檔案庫（43 項獨立記錄）
+    ========================================== -->
+    <section id="archive" class="space-y-6 sm:space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2D8C8] pb-5 sm:pb-6">
+        <div>
+          <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#7A7165] mb-2">04 · COMPLETE ARCHIVE (43 RECORDS)</div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#1E1C1A]">
+            <span class="lang-zh">完整獎項與活動履歷庫</span>
+            <span class="lang-en hidden">Complete Awards &amp; Activity Archive</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-[#5C554C] mt-1.5">
+            <span class="lang-zh">全部 43 項經歷均獨立建檔，點擊任意卡片可展開查看完整細節。</span>
+            <span class="lang-en hidden">All 43 achievements are archived individually. Tap any card to view full details.</span>
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-1.5 sm:gap-2">
+          <button onclick="filterArchive('all', this)" class="archive-btn active px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#242923] text-[#FCF9F2] border border-[#242923] transition-all cursor-pointer">
+            <span class="lang-zh">全部 (43)</span>
+            <span class="lang-en hidden">All (43)</span>
+          </button>
+          <button onclick="filterArchive('stem', this)" class="archive-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#FCF9F2] text-[#5C554C] border border-[#D4C8B4] hover:bg-white transition-all cursor-pointer">
+            <span class="lang-zh">創科與航天</span>
+            <span class="lang-en hidden">STEM &amp; Aerospace</span>
+          </button>
+          <button onclick="filterArchive('leadership', this)" class="archive-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#FCF9F2] text-[#5C554C] border border-[#D4C8B4] hover:bg-white transition-all cursor-pointer">
+            <span class="lang-zh">教育與領袖服務</span>
+            <span class="lang-en hidden">Leadership &amp; Service</span>
+          </button>
+          <button onclick="filterArchive('humanities', this)" class="archive-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#FCF9F2] text-[#5C554C] border border-[#D4C8B4] hover:bg-white transition-all cursor-pointer">
+            <span class="lang-zh">語言與人文</span>
+            <span class="lang-en hidden">Language &amp; Humanities</span>
+          </button>
+          <button onclick="filterArchive('activity', this)" class="archive-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-[#FCF9F2] text-[#5C554C] border border-[#D4C8B4] hover:bg-white transition-all cursor-pointer">
+            <span class="lang-zh">考察與團隊</span>
+            <span class="lang-en hidden">Exchanges &amp; Clubs</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 05: 「生活、攝影與旅行拍立得照片牆」
+    ========================================== -->
+    <section id="life" class="space-y-8 sm:space-y-10 pt-2">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end">
+        <div class="lg:col-span-6">
+          <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#6D7B63] mb-2">05 · LIFE &amp; LENS</div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#1E1C1A] leading-tight">
+            <span class="lang-zh">學習之外，<br />我也認真<span class="text-[#6D7B63]">收集生活</span>。</span>
+            <span class="lang-en hidden">Beyond studies,<br />I collect moments through <span class="text-[#6D7B63]">lens &amp; travel</span>.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="text-xs sm:text-sm text-[#5C554C] leading-relaxed">
+            <span class="lang-zh">攝影和旅行對我來說不是打卡任務，而是讓自己慢下來觀察光影、風景與不同城市故事的方式。</span>
+            <span class="lang-en hidden">Photography and travel help me slow down to observe light, landscapes, and human stories.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6 pt-1">
+        <!-- 拍立得 1 -->
+        <div class="polaroid-card rounded-sm -rotate-1 sm:-rotate-2">
+          <div class="relative aspect-[3/4] w-full bg-[#EFE8DA] overflow-hidden flex flex-col items-center justify-center">
+            <div id="life1-placeholder" class="text-center p-3 sm:p-4">
+              <i data-lucide="aperture" class="w-6 h-6 sm:w-7 sm:h-7 text-[#8A7F72]/60 mx-auto"></i>
+            </div>
+            <img id="life1-img" src="" alt="光影捕手 · 城市街拍" class="hidden absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <div class="pt-2.5 sm:pt-3 px-0.5 sm:px-1">
+            <div class="font-serif font-bold text-[11px] sm:text-xs text-[#1E1C1A]">
+              <span class="lang-zh">城市街拍</span>
+              <span class="lang-en hidden">Chasing Light · Street Lens</span>
+            </div>
+            <p class="text-[9px] sm:text-[10px] text-[#7A7165] mt-1 leading-normal">
+              <span class="lang-zh">喜歡在黃昏時分拿著相機散步，記錄日常裡被忽略的溫柔光線。</span>
+              <span class="lang-en hidden">Walking with my camera at golden hour to capture quiet everyday light.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 拍立得 2 -->
+        <div class="polaroid-card rounded-sm rotate-1 md:translate-y-3">
+          <div class="relative aspect-[3/4] w-full bg-[#EFE8DA] overflow-hidden flex flex-col items-center justify-center">
+            <div id="life2-placeholder" class="text-center p-3 sm:p-4">
+              <i data-lucide="mountain" class="w-6 h-6 sm:w-7 sm:h-7 text-[#8A7F72]/60 mx-auto"></i>
+            </div>
+            <img id="life2-img" src="" alt="山海之間 · 旅行隨記" class="hidden absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <div class="pt-2.5 sm:pt-3 px-0.5 sm:px-1">
+            <div class="font-serif font-bold text-[11px] sm:text-xs text-[#1E1C1A]">
+              <span class="lang-zh">旅行隨記</span>
+              <span class="lang-en hidden">Mountains &amp; Coastlines</span>
+            </div>
+            <p class="text-[9px] sm:text-[10px] text-[#7A7165] mt-1 leading-normal">
+              <span class="lang-zh">走出課室去看更大的世界，在自然風景裡重新獲得靈感與平靜。</span>
+              <span class="lang-en hidden">Stepping outside the classroom to find calm and inspiration in nature.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 拍立得 3 -->
+        <div class="polaroid-card rounded-sm rotate-1 sm:-rotate-1">
+          <div class="relative aspect-[3/4] w-full bg-[#EFE8DA] overflow-hidden flex flex-col items-center justify-center">
+            <div id="life3-placeholder" class="text-center p-3 sm:p-4">
+              <i data-lucide="compass" class="w-6 h-6 sm:w-7 sm:h-7 text-[#8A7F72]/60 mx-auto"></i>
+            </div>
+            <img id="life3-img" src="" alt="異地探索 · 人文視角" class="hidden absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <div class="pt-2.5 sm:pt-3 px-0.5 sm:px-1">
+            <div class="font-serif font-bold text-[11px] sm:text-xs text-[#1E1C1A]">
+              <span class="lang-zh">人文視角</span>
+              <span class="lang-en hidden">Exploring New Cities</span>
+            </div>
+            <p class="text-[9px] sm:text-[10px] text-[#7A7165] mt-1 leading-normal">
+              <span class="lang-zh">每次出行都習慣用鏡頭定格當地建築與煙火氣，保持對世界的好奇。</span>
+              <span class="lang-en hidden">Documenting architecture and local life on every trip to stay curious.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 拍立得 4 -->
+        <div class="polaroid-card rounded-sm -rotate-1 sm:rotate-2 md:translate-y-2">
+          <div class="relative aspect-[3/4] w-full bg-[#EFE8DA] overflow-hidden flex flex-col items-center justify-center">
+            <div id="life4-placeholder" class="text-center p-3 sm:p-4">
+              <i data-lucide="sun" class="w-6 h-6 sm:w-7 sm:h-7 text-[#8A7F72]/60 mx-auto"></i>
+            </div>
+            <img id="life4-img" src="" alt="生活切片 · 慢下來的時刻" class="hidden absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <div class="pt-2.5 sm:pt-3 px-0.5 sm:px-1">
+            <div class="font-serif font-bold text-[11px] sm:text-xs text-[#1E1C1A]">
+              <span class="lang-zh">慢下來的時刻</span>
+              <span class="lang-en hidden">Everyday Quiet Moments</span>
+            </div>
+            <p class="text-[9px] sm:text-[10px] text-[#7A7165] mt-1 leading-normal">
+              <span class="lang-zh">在忙碌的比賽與學習之餘，留給自己感受生活溫度的小角落。</span>
+              <span class="lang-en hidden">A quiet corner to recharge and appreciate life between busy projects.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部編輯風頁尾 -->
+  <footer class="border-t border-[#E2D8C8] bg-[#EFE8DA]/70 py-10 sm:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E665C]">
+      <div class="space-y-1 text-center sm:text-left">
+        <div class="font-serif font-bold text-sm text-[#1E1C1A]">
+          <span class="lang-zh">吳卓瑞 · Wu Zhuorui</span>
+          <span class="lang-en hidden">Wu Zhuorui · 吳卓瑞</span>
+        </div>
+        <div>
+          <span class="lang-zh">「君子博學而日參省乎己，則知明而行無過矣。」</span>
+          <span class="lang-en hidden">CS · AI · Engineering University Admission Portfolio · 2026</span>
+        </div>
+      </div>
+      <div class="no-print">
+        <button onclick="exportToPDF()" class="px-4 py-1.5 rounded-full bg-[#FCF9F2] border border-[#D4C8B4] hover:bg-white active:scale-95 text-[#1E1C1A] font-medium transition-all cursor-pointer flex items-center gap-1.5">
+          <i data-lucide="file-down" class="w-3.5 h-3.5 text-[#C86446]"></i>
+          <span class="lang-zh">匯出 PDF 履歷</span>
+          <span class="lang-en hidden">Export PDF</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 履歷詳情彈窗（純展示版：無任何上傳按鈕與誤觸） -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#1E1C1A]/45 backdrop-blur-xs p-0 sm:p-4" onclick="if(event.target === this) closeArchiveModal()">
+    <div class="bg-[#FCF9F2] rounded-t-3xl sm:rounded-2xl border border-[#D4C8B4] max-w-lg w-full overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="px-5 sm:px-6 py-4 border-b border-[#E2D8C8] flex items-center justify-between sticky top-0 bg-[#FCF9F2] z-10">
+        <div class="flex items-center gap-2">
+          <span id="modal-tag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold border"></span>
+          <span id="modal-year" class="text-xs font-medium text-[#7A7165] bg-[#EFE8DA] px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <button onclick="closeArchiveModal()" class="p-1.5 rounded-full text-[#7A7165] hover:text-[#1E1C1A] hover:bg-[#EFE8DA] transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4 sm:space-y-5">
+        <div>
+          <h3 id="modal-title" class="font-serif text-base sm:text-lg font-bold text-[#1E1C1A] leading-snug mb-2"></h3>
+          <p id="modal-desc" class="text-xs sm:text-sm text-[#5C554C] leading-relaxed"></p>
+        </div>
+
+        <div id="modal-photo-section" class="hidden space-y-2">
+          <div class="relative aspect-video w-full rounded-xl bg-white border border-[#DFD4C2] overflow-hidden flex items-center justify-center">
+            <img id="modal-img" src="" alt="活動或獎狀照片" class="w-full h-full object-contain bg-white" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end pt-1">
+          <button onclick="closeArchiveModal()" class="py-2 px-6 rounded-full bg-[#242923] hover:bg-[#383F36] text-[#FCF9F2] text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+            <span class="lang-zh">關閉</span>
+            <span class="lang-en hidden">Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示框 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:bottom-6 sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none w-max max-w-[90vw]">
+    <div class="bg-[#242923] text-[#FCF9F2] px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-xs sm:text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-[#F3CE73] shrink-0"></i>
+      <span id="toast-msg" class="truncate">操作成功</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 【最安全集中換圖區】：以後要加任何照片，只要在這裡填寫 'images/檔名.jpg' 即可！
+    // 完全不用去改上面的 HTML 標籤，永遠不會刪錯標籤導致錯版！
+    // =========================================================================
+    const sitePhotos = {
+      navLogo: 'images/logo.jpg.jpg',      // 1. 左上角圓形小頭像（例如：'images/logo.jpg'）
+      heroAvatar: 'images/1.jpg',   // 2. 首屏拱形大頭像（例如：'images/avatar.jpg'）
+      c1Robot: 'images/3.png',      // 3. C位代表作 1：星礦探測機器人（例如：'images/3.png'）
+      c2Tiangong: 'images/2.jpg',   // 4. C位代表作 2：天宮課堂（例如：'images/tiangong.jpg'）
+      life1: 'images/4.jpg',        // 5. 生活拍立得 1（例如：'images/life1.jpg'）
+      life2: 'images/5.jpg',        // 6. 生活拍立得 2（例如：'images/life2.jpg'）
+      life3: 'images/6.jpg',        // 7. 生活拍立得 3（例如：'images/life3.jpg'）
+      life4: 'images/7.jpg'         // 8. 生活拍立得 4（例如：'images/life4.jpg'）
+    };
+
+    // =========================================================================
+    // 【43 項完整獨立履歷資料庫】：想給哪一項加照片，就在該行最後面加上 , photo: 'images/檔名.jpg'
+    // =========================================================================
+    const archiveRecords = [
+      // 創科與航天（17 項）
+      { cat: 'stem', year: 'S5', tagZh: '一等獎', tagEn: '1st Prize', color: 'peach', titleZh: '第五屆香港青少年航天創新大賽（星礦探測機械人挑戰賽高中組）', titleEn: '5th HK Youth Aerospace Innovation Competition — Star-Ore Robot (Senior)', descZh: '高中組星礦探測機械人挑戰賽榮獲一等獎。', descEn: 'Won First Prize in the Senior Secondary Star-Ore Exploration Robot Challenge.' },
+      { cat: 'stem', year: 'S5', tagZh: '全國二等獎', tagEn: 'National 2nd Prize', color: 'peach', titleZh: '2025年全國航天創新大賽（總決賽）（星礦探測挑戰賽高中組）', titleEn: '2025 National Aerospace Innovation Competition (Finals) — Star-Ore Challenge', descZh: '代表香港出戰全國總決賽高中組，榮獲二等獎。', descEn: 'Represented Hong Kong in the National Finals (Senior Secondary) and won Second Prize.' },
+      { cat: 'stem', year: 'S5', tagZh: '三等獎', tagEn: '3rd Prize', color: 'peach', titleZh: '首屆全國青少年人工智能大賽（香港區選拔賽）（高中組）', titleEn: '1st National Youth AI Competition (HK Selection) — Senior Secondary', descZh: '參加香港區選拔賽高中組，榮獲三等獎。', descEn: 'Competed in the Hong Kong regional selection (Senior Secondary) and won Third Prize.' },
+      { cat: 'stem', year: 'S5', tagZh: 'Merit Award', tagEn: 'Merit Award', color: 'peach', titleZh: 'Samsung Solve for Tomorrow 2025-2026（電凝淨塑系統）', titleEn: 'Samsung Solve for Tomorrow 2025-2026 (Electrocoagulation Microplastic Purification)', descZh: '以「電凝淨塑系統」參賽，榮獲 Merit Award。', descEn: 'Awarded Merit Award for the Electrocoagulation Microplastic Purification System project.' },
+      { cat: 'stem', year: 'S5', tagZh: '永續發展優異獎', tagEn: 'Merit Award', color: 'peach', titleZh: 'AI x HK OpenCup 2025 Inspires Young Innovators in AI & Robotics for Sustainability', titleEn: 'AI x HK OpenCup 2025 Inspires Young Innovators in AI & Robotics for Sustainability', descZh: '榮獲 Merit Award for Sustainable Development。', descEn: 'Received the Merit Award for Sustainable Development.' },
+      { cat: 'stem', year: 'S5', tagZh: '優異獎', tagEn: 'Merit Award', color: 'peach', titleZh: '三菱電機綠續創科盃 2025', titleEn: 'Mitsubishi Electric Green Innovation Cup 2025', descZh: '參與 2025 年度綠續創科盃競賽，榮獲優異獎。', descEn: 'Participated in the 2025 Green Innovation Cup and won a Merit Award.' },
+      { cat: 'stem', year: 'S5', tagZh: '優異獎', tagEn: 'Merit Award', color: 'peach', titleZh: '三菱電機綠績創科盃', titleEn: 'Mitsubishi Electric Green Innovation Cup (2024–2025)', descZh: '參與綠績創科盃競賽，榮獲優異獎。', descEn: 'Participated in the Green Innovation Cup and won a Merit Award.' },
+      { cat: 'stem', year: 'S5', tagZh: '優異獎', tagEn: 'Certificate of Merit', color: 'peach', titleZh: '心繫家國 3.0「傑出華人虛擬薈」設計比賽', titleEn: 'Heart to Motherland 3.0 "Outstanding Chinese Virtual Exhibition" Design Competition', descZh: '運用虛擬實境設計參賽，榮獲優異獎 / Certificate of Merit。', descEn: 'Awarded Certificate of Merit for virtual exhibition design.' },
+      { cat: 'stem', year: 'S5', tagZh: '優異獎', tagEn: 'Merit Award', color: 'peach', titleZh: '微信小程式全球創新挑戰賽', titleEn: 'WeChat Mini Program Global Innovation Challenge', descZh: '開發數位小程式作品參賽，榮獲優異獎。', descEn: 'Won a Merit Award in the WeChat Mini Program Global Innovation Challenge.' },
+      { cat: 'stem', year: 'S4', tagZh: '一等獎', tagEn: '1st Prize', color: 'peach', titleZh: '第四屆全國青少年航天創新大賽（星礦探測機器人挑戰賽）', titleEn: '4th National Youth Aerospace Innovation Competition — Star-Ore Robot Challenge', descZh: '於香港區選拔賽星礦探測機器人挑戰賽榮獲一等獎。', descEn: 'Won First Prize in the Star-Ore Exploration Robot Challenge.' },
+      { cat: 'stem', year: 'S4', tagZh: '三等獎', tagEn: '3rd Prize', color: 'peach', titleZh: 'APAI 亞太人工智能創新青少年科 iCode Python 編程挑戰賽', titleEn: 'APAI Asia-Pacific AI Youth Innovation — iCode Python Programming Challenge', descZh: '完成個人 Python 編程挑戰，榮獲三等獎。', descEn: 'Won Third Prize in the iCode Python Programming Challenge.' },
+      { cat: 'stem', year: 'S4', tagZh: '三等獎', tagEn: '3rd Prize', color: 'peach', titleZh: '青少年機器人設計比賽 iCode 太空探險挑戰賽', titleEn: 'Youth Robot Design Competition — iCode Space Exploration Challenge', descZh: '參加太空探險編程挑戰賽，榮獲三等獎。', descEn: 'Won Third Prize in the iCode Space Exploration Challenge.' },
+      { cat: 'stem', year: 'S4', tagZh: '優異獎', tagEn: 'Merit Award', color: 'peach', titleZh: '第三屆香港青少年科技航天創新大賽', titleEn: '3rd Hong Kong Youth Aerospace Innovation Competition', descZh: '參加第三屆香港青少年科技航天創新大賽，榮獲優異獎。', descEn: 'Won a Merit Award in the 3rd Hong Kong Youth Aerospace Innovation Competition.' },
+      { cat: 'stem', year: 'S5', tagZh: '入圍', tagEn: 'Finalist', color: 'blue', titleZh: '香港創科展 2025–2026', titleEn: 'Hong Kong Science Fair 2025–2026', descZh: '作品「電凝淨塑系統」成功入圍香港創科展 2025–2026。', descEn: 'Shortlisted as a finalist in Hong Kong Science Fair 2025–2026.' },
+      { cat: 'stem', year: 'S5', tagZh: '入圍', tagEn: 'Shortlisted', color: 'blue', titleZh: 'IdeaPOP! 2026 – SEED Foundation', titleEn: 'IdeaPOP! 2026 – SEED Foundation', descZh: '創新提案成功入圍 IdeaPOP! 2026。', descEn: 'Shortlisted in IdeaPOP! 2026 organized by SEED Foundation.' },
+      { cat: 'stem', year: 'S5', tagZh: '入圍', tagEn: 'Shortlisted', color: 'blue', titleZh: 'The 59th Joint School Science Exhibition（第59屆聯校科學展覽）', titleEn: 'The 59th Joint School Science Exhibition', descZh: '科研項目成功入圍第 59 屆聯校科學展覽。', descEn: 'Shortlisted for the 59th Joint School Science Exhibition.' },
+      { cat: 'stem', year: 'S5', tagZh: '參加者', tagEn: 'Participant', color: 'blue', titleZh: 'STEAM VR/AR 活動（李志達小學）', titleEn: 'STEAM VR/AR Activity (Li Chi Tat Memorial School)', descZh: '參與李志達小學 STEAM VR/AR 科技體驗與交流活動。', descEn: 'Participated in the STEAM VR/AR outreach activity at Li Chi Tat Memorial School.' },
+
+      // 教育與領袖服務（12 項）
+      { cat: 'leadership', year: 'S5', tagZh: '班長', tagEn: 'Class Monitor', color: 'blue', titleZh: '5B 班會 — 班長', titleEn: 'Class 5B Committee — Class Monitor', descZh: '擔任中五級 5B 班班長，統籌班級事務與師生溝通 。', descEn: 'Served as Class Monitor for Class 5B, coordinating class affairs  .' },
+      { cat: 'leadership', year: 'S5', tagZh: '組長', tagEn: 'Group Leader', color: 'blue', titleZh: '數字教育領袖生（DEP）— 組長', titleEn: 'Digital Education Leaders (DEP) — Group Leader', descZh: '擔任數字教育領袖生組長，帶領團隊推廣校內外數位學習活動 。', descEn: 'Served as Group Leader of Digital Education Leaders  ' },
+      { cat: 'leadership', year: 'S5', tagZh: '副隊長', tagEn: 'Vice Captain', color: 'blue', titleZh: '資訊科技領袖生 — 副隊長', titleEn: 'IT Prefects — Vice Captain', descZh: '協助管理校園資訊科技設備支援與隊務運作。', descEn: 'Served as Vice Captain of IT Prefects supporting campus technical operations.' },
+      { cat: 'leadership', year: 'S4', tagZh: '班長', tagEn: 'Class Monitor', color: 'blue', titleZh: '班長（中四級）', titleEn: 'Class Monitor (Secondary 4)', descZh: '擔任中四級班長，服務同學並協助班務管理。', descEn: 'Served as Secondary 4 Class Monitor.' },
+      { cat: 'leadership', year: 'S6', tagZh: '服務生', tagEn: 'Student Server', color: 'sage', titleZh: '教育局常任秘書長與北區區議會議員訪校 — 服務生', titleEn: 'Permanent Secretary for Education & District Councillors Visit — Service', descZh: '負責重要嘉賓訪校期間之接待與現場支援服務 。', descEn: 'Provided student reception and event service during official visit  .' },
+      { cat: 'leadership', year: 'S5', tagZh: '科長', tagEn: 'Head Prefect', color: 'sage', titleZh: '數學科服務生 — 科長', titleEn: 'Mathematics Subject Prefect — Head Prefect', descZh: '擔任數學科服務生科長，協調學科活動與行政支援。', descEn: 'Served as Head Prefect for the Mathematics department.' },
+      { cat: 'leadership', year: 'S5', tagZh: '服務生', tagEn: 'DEP Service', color: 'sage', titleZh: '2025–26 學校開放日 – DEP（數字教育領袖生）', titleEn: '2025–26 School Open Day — DEP Digital Education Leader', descZh: '於學校開放日擔任數字教育領袖生服務生，向訪客展示數位創科項目 。', descEn: 'Served as DEP leader during School Open Day  .' },
+      { cat: 'leadership', year: 'S5', tagZh: '服務生', tagEn: 'Promoter', color: 'sage', titleZh: '東華三院馬錦燦紀念小學 STEAM Day 推廣服務生', titleEn: 'TWGHs Ma Kam Chan Memorial Primary School STEAM Day Promoter', descZh: '向小學生示範並講解趣味 STEAM 科技體驗活動 。', descEn: 'Demonstrated interactive STEAM projects to primary school students  .' },
+      { cat: 'leadership', year: 'S5', tagZh: '服務生', tagEn: 'DEP Service', color: 'sage', titleZh: '2025 升中導航：北區中學聯校展覽（DEP）', titleEn: '2025 Secondary School Admission Expo: North District Joint Exhibition (DEP)', descZh: '代表學校於北區中學聯校展覽擔任數字教育領袖生服務生 。', descEn: 'Represented the school at the North District Joint School Exhibition  .' },
+      { cat: 'leadership', year: 'S5', tagZh: '服務生', tagEn: 'Promoter', color: 'sage', titleZh: '2526 STEAM WEEK 活動推廣服務生', titleEn: '2025–26 STEAM Week Activity Promoter', descZh: '協助校內 STEAM Week 攤位推廣與體驗活動運作 。', descEn: 'Assisted in running interactive booths during STEAM Week  .' },
+      { cat: 'leadership', year: 'S5', tagZh: '服務生', tagEn: 'PE Prefect', color: 'sage', titleZh: '體育科服務生', titleEn: 'Physical Education Subject Prefect', descZh: '擔任體育科服務生，協助體育活動與器材管理 。', descEn: 'Served as PE Subject Prefect ( ).' },
+      { cat: 'leadership', year: 'S5', tagZh: '工作人員', tagEn: 'Event Staff', color: 'sage', titleZh: '開放日（STEAM/IT）— 工作人員', titleEn: 'School Open Day (STEAM/IT) — Event Staff', descZh: '擔任開放日 STEAM 及資訊科技展區工作人員。', descEn: 'Served as staff member for the STEAM/IT showcase at School Open Day.' },
+
+      // 語言與人文（6 項）
+      { cat: 'humanities', year: 'S5', tagZh: '優良', tagEn: 'Merit', color: 'yellow', titleZh: '第七十七屆香港學校朗誦節 – 詩詞獨誦（普通話）中學五、六年級男子組', titleEn: '77th HK Schools Speech Festival — Solo Verse Speaking (Putonghua) Boys S5–S6', descZh: '參加中學五、六年級男子組普通話詩詞獨誦，獲頒「優良」等級。', descEn: 'Achieved Merit in Putonghua Solo Verse Speaking (Boys S5–S6).' },
+      { cat: 'humanities', year: 'S5', tagZh: '良好獎', tagEn: 'Merit Award', color: 'yellow', titleZh: '第二十七屆全港中小學普通話演講比賽 2025 – 新界區高中組', titleEn: '27th Territory-wide Putonghua Speech Competition 2025 — NT Senior Secondary', descZh: '參加新界區高中組普通話演講比賽，獲頒良好獎。', descEn: 'Won Merit Award in the New Territories Senior Secondary Putonghua speech competition.' },
+      { cat: 'humanities', year: 'S4', tagZh: '優良', tagEn: 'Merit', color: 'yellow', titleZh: '第七十六屆香港學校朗誦節 – 詩詞獨誦（普通話）中學三、四年級男子組', titleEn: '76th HK Schools Speech Festival — Solo Verse Speaking (Putonghua) Boys S3–S4', descZh: '參加中學三、四年級男子組普通話詩詞獨誦，獲頒「優良」等級。', descEn: 'Achieved Merit in Putonghua Solo Verse Speaking (Boys S3–S4).' },
+      { cat: 'humanities', year: 'S5', tagZh: '優異獎', tagEn: 'Merit Award', color: 'peach', titleZh: '經濟資訊圖表大挑戰', titleEn: 'Economics Infographic Challenge', descZh: '以視覺化資訊圖表分析經濟議題，榮獲優異獎。', descEn: 'Won a Merit Award in the Economics Infographic Challenge.' },
+      { cat: 'humanities', year: 'S5', tagZh: '出席證明', tagEn: 'Certificate', color: 'sage', titleZh: '跨學科全港中學生創作大賽 2025', titleEn: 'Cross-Curricular HK Secondary Students Creative Competition 2025', descZh: '參與跨學科全港中學生創作大賽並獲頒出席證明。', descEn: 'Received Certificate of Attendance in the Cross-Curricular Creative Competition 2025.' },
+      { cat: 'humanities', year: 'S5', tagZh: '參賽者', tagEn: 'Participant', color: 'peach', titleZh: '【第三屆】美好印象系列：AI與中華文化的融合之旅 —「明報騰訊元寶賽區」', titleEn: '3rd Beautiful Impressions Series: AI & Chinese Culture (Ming Pao Tencent Yuanbao Division)', descZh: '參與 AI 與中華文化融合創作活動 。', descEn: 'Participated in the AI & Chinese Culture creative programme ( ).' },
+
+      // 考察與團隊（8 項）
+      { cat: 'activity', year: 'S5', tagZh: '飛躍進步獎', tagEn: 'Most Improved', color: 'yellow', titleZh: '多彩貴州創新科技考察團', titleEn: 'Colorful Guizhou Innovation & Technology Study Tour', descZh: '於考察團學習與匯報中表現突出，獲頒飛躍進步獎。', descEn: 'Awarded Most Improved Award during the Guizhou Innovation & Technology Study Tour.' },
+      { cat: 'activity', year: 'S5', tagZh: '研究證書', tagEn: 'Research Cert', color: 'peach', titleZh: 'Environment Science x Biochemistry: The biosorption of the heavy metal ions via the lactobacilli!', titleEn: 'Environment Science x Biochemistry: The biosorption of the heavy metal ions via the lactobacilli!', descZh: '參與香港教育大學合作之環境科學與生物化學重金屬生物吸附實驗研究並獲完成證書。', descEn: 'Participated in the EdUHK Environmental Science x Biochemistry research programme (Certificate of Completion).' },
+      { cat: 'activity', year: 'S5', tagZh: '參與者', tagEn: 'Participant', color: 'sage', titleZh: '育養珊瑚校園計劃（香港中文大學珊瑚學院）', titleEn: 'In-School Coral Nursery Education Programme (CUHK School of Life Sciences)', descZh: '連續兩年（S4–S5）參與香港中文大學合辦之育養珊瑚校園計劃並獲記優點。', descEn: 'Participated across S4–S5 in the CUHK In-School Coral Nursery Education Programme.' },
+      { cat: 'activity', year: 'S5', tagZh: '考察完成', tagEn: 'Completed', color: 'blue', titleZh: '高鐵短線行 — 廈門創新科技與歷史文化探索之旅', titleEn: 'High-Speed Rail Study Tour — Xiamen Innovation & Historical Culture Exploration', descZh: '完成廈門創新科技與歷史文化交流考察。', descEn: 'Completed the Xiamen Innovation & Historical Culture Study Tour.' },
+      { cat: 'activity', year: 'S5', tagZh: '隊員', tagEn: 'Club Member', color: 'yellow', titleZh: '射箭學會', titleEn: 'Archery Club', descZh: '積極參與射箭學會訓練，鍛鍊專注力、呼吸控制與心理素質。', descEn: 'Active member of the school Archery Club, honing focus, breathing control, and composure.' },
+      { cat: 'activity', year: 'S5', tagZh: '團員', tagEn: 'CYC Member', color: 'sage', titleZh: '公益少年團（CYC）', titleEn: 'Community Youth Club (CYC)', descZh: '參與公益少年團社區服務及環保推廣活動，關懷社會需求。', descEn: 'Participated in Community Youth Club (CYC) community service and environmental initiatives.' },
+      { cat: 'activity', year: 'S5', tagZh: '研究隊員', tagEn: 'Research Member', color: 'blue', titleZh: '環境科學研究隊', titleEn: 'Environmental Science Research Team', descZh: '參與環境科學專題研究與實驗項目 。', descEn: 'Conducted environmental science research and experimental projects ( ).' },
+      { cat: 'activity', year: 'S5', tagZh: '校隊隊員', tagEn: 'Team Player', color: 'peach', titleZh: '學校足球隊', titleEn: 'School Football Team', descZh: '參與學校足球隊常規訓練與校際賽事，培養團隊默契與毅力。', descEn: 'Regular member of the School Football Team, building teamwork, stamina, and resilience.' }
+    ];
+
+    // 自動套用 sitePhotos 裡的圖片路徑，不破壞任何 HTML 結構
+    function applySitePhotos() {
+      const mapping = [
+        { key: 'navLogo', imgId: 'nav-logo-img', phId: 'nav-logo-text' },
+        { key: 'heroAvatar', imgId: 'hero-avatar-img', phId: 'hero-avatar-placeholder' },
+        { key: 'c1Robot', imgId: 'c1-img', phId: 'c1-placeholder' },
+        { key: 'c2Tiangong', imgId: 'c2-img', phId: 'c2-placeholder' },
+        { key: 'life1', imgId: 'life1-img', phId: 'life1-placeholder' },
+        { key: 'life2', imgId: 'life2-img', phId: 'life2-placeholder' },
+        { key: 'life3', imgId: 'life3-img', phId: 'life3-placeholder' },
+        { key: 'life4', imgId: 'life4-img', phId: 'life4-placeholder' }
+      ];
+
+      mapping.forEach(({ key, imgId, phId }) => {
+        const src = sitePhotos[key];
+        const img = document.getElementById(imgId);
+        const ph = document.getElementById(phId);
+        if (src && img) {
+          img.src = src;
+          img.classList.remove('hidden');
+          if (ph) ph.classList.add('hidden');
+        }
+      });
+    }
+
+    let currentLang = 'zh';
+    let currentCategory = 'all';
+    let currentModalIdx = null;
+    let statementExpanded = true;
+    let mobileMenuOpen = false;
+
+    function exportToPDF() {
+      const box = document.getElementById('full-statement-box');
+      if (box && !statementExpanded) {
+        statementExpanded = true;
+        box.classList.remove('hidden');
+      }
+      showToast(currentLang === 'zh' ? '正在開啟 PDF 匯出（請選擇「另存為 PDF」並勾選背景圖形）' : 'Opening PDF Export (Choose "Save as PDF" & enable Background Graphics)');
+      setTimeout(() => {
+        window.print();
+      }, 450);
+    }
+
+    function toggleMobileMenu() {
+      mobileMenuOpen = !mobileMenuOpen;
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      if (!drawer) return;
+
+      if (mobileMenuOpen) {
+        drawer.style.maxHeight = '420px';
+        drawer.style.opacity = '1';
+        if (iconOpen) iconOpen.classList.add('hidden');
+        if (iconClose) iconClose.classList.remove('hidden');
+      } else {
+        drawer.style.maxHeight = '0px';
+        drawer.style.opacity = '0';
+        if (iconOpen) iconOpen.classList.remove('hidden');
+        if (iconClose) iconClose.classList.add('hidden');
+      }
+    }
+
+    function closeMobileMenu() {
+      if (!mobileMenuOpen) return;
+      mobileMenuOpen = false;
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      if (drawer) {
+        drawer.style.maxHeight = '0px';
+        drawer.style.opacity = '0';
+      }
+      if (iconOpen) iconOpen.classList.remove('hidden');
+      if (iconClose) iconClose.classList.add('hidden');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+
+      document.querySelectorAll('.lang-zh').forEach(el => el.classList.toggle('hidden', currentLang !== 'zh'));
+      document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', currentLang !== 'en'));
+
+      renderArchive();
+      if (currentModalIdx !== null) {
+        populateArchiveModal(currentModalIdx);
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function toggleFullStatement() {
+      const box = document.getElementById('full-statement-box');
+      if (!box) return;
+      statementExpanded = !statementExpanded;
+      box.classList.toggle('hidden', !statementExpanded);
+
+      const zhSpan = document.getElementById('btn-text-zh');
+      const enSpan = document.getElementById('btn-text-en');
+      if (zhSpan) {
+        zhSpan.textContent = statementExpanded ? '收起完整個人自我介紹' : '展開完整個人自我介紹（中英對照全文）';
+      }
+      if (enSpan) {
+        enSpan.textContent = statementExpanded ? 'Collapse Personal Statement' : 'Read Complete Personal Statement (5 Paragraphs)';
+      }
+    }
+
+    function getTagStyle(color) {
+      const styles = {
+        peach: 'bg-[#F3C6A5]/55 text-[#5C3A22] border-[#DFB08E]',
+        sage: 'bg-[#CED8C6]/65 text-[#2F382A] border-[#B7C4AE]',
+        blue: 'bg-[#C8D8DE]/65 text-[#29363B] border-[#B0C3CA]',
+        yellow: 'bg-[#F6E096]/70 text-[#4A3E15] border-[#E0C87B]'
+      };
+      return styles[color] || styles.sage;
+    }
+
+    function renderArchive() {
+      const grid = document.getElementById('archive-grid');
+      if (!grid) return;
+
+      const list = archiveRecords
+        .map((item, index) => ({ ...item, index }))
+        .filter(item => currentCategory === 'all' || item.cat === currentCategory);
+
+      grid.innerHTML = list.map(item => {
+        const tag = currentLang === 'zh' ? item.tagZh : item.tagEn;
+        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+        const desc = currentLang === 'zh' ? item.descZh : item.descEn;
+        const hasPhoto = Boolean(item.photo);
+        const hint = currentLang === 'zh' ? '點擊查看詳情' : 'Tap to view details';
+
+        return `
+          <div onclick="openArchiveModal(${item.index})" class="editorial-card bg-[#FCF9F2] rounded-2xl border border-[#DFD4C2] p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold border ${getTagStyle(item.color)}">
+                  ${tag}
+                </span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#7A7165] bg-[#EFE8DA] px-2.5 py-0.5 rounded-full">
+                  ${item.year}
+                </span>
+              </div>
+              ${hasPhoto ? `
+                <div class="mb-3 aspect-video w-full rounded-xl overflow-hidden border border-[#DFD4C2] bg-white">
+                  <img src="${item.photo}" alt="${title}" class="w-full h-full object-cover" />
+                </div>
+              ` : ''}
+              <h4 class="font-serif text-sm font-bold text-[#1E1C1A] group-hover:text-[#C86446] transition-colors leading-snug mb-1.5">
+                ${title}
+              </h4>
+              <p class="text-xs text-[#5C554C] leading-relaxed">
+                ${desc}
+              </p>
+            </div>
+            <div class="mt-3.5 sm:mt-4 pt-2.5 border-t border-[#E8DEC8] flex items-center justify-between text-[11px] font-medium text-[#8A7F72] group-hover:text-[#1E1C1A] transition-colors">
+              <span>${hint}</span>
+              <span>↗</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function filterArchive(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.archive-btn').forEach(b => {
+        b.classList.remove('active', 'bg-[#242923]', 'text-[#FCF9F2]', 'border-[#242923]');
+        b.classList.add('bg-[#FCF9F2]', 'text-[#5C554C]', 'border-[#D4C8B4]');
+      });
+      if (btn) {
+        btn.classList.remove('bg-[#FCF9F2]', 'text-[#5C554C]', 'border-[#D4C8B4]');
+        btn.classList.add('active', 'bg-[#242923]', 'text-[#FCF9F2]', 'border-[#242923]');
+      }
+      renderArchive();
+    }
+
+    function openArchiveModal(idx) {
+      currentModalIdx = idx;
+      populateArchiveModal(idx);
+      const modal = document.getElementById('archive-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function populateArchiveModal(idx) {
+      const item = archiveRecords[idx];
+      if (!item) return;
+
+      const tagEl = document.getElementById('modal-tag');
+      const yearEl = document.getElementById('modal-year');
+      const titleEl = document.getElementById('modal-title');
+      const descEl = document.getElementById('modal-desc');
+      const photoSection = document.getElementById('modal-photo-section');
+      const imgEl = document.getElementById('modal-img');
+
+      tagEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getTagStyle(item.color)}`;
+      tagEl.textContent = currentLang === 'zh' ? item.tagZh : item.tagEn;
+      yearEl.textContent = item.year;
+      titleEl.textContent = currentLang === 'zh' ? item.titleZh : item.titleEn;
+      descEl.textContent = currentLang === 'zh' ? item.descZh : item.descEn;
+
+      if (item.photo) {
+        imgEl.src = item.photo;
+        photoSection.classList.remove('hidden');
+      } else {
+        imgEl.src = '';
+        photoSection.classList.add('hidden');
+      }
+    }
+
+    function closeArchiveModal() {
+      const modal = document.getElementById('archive-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      currentModalIdx = null;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2600);
+    }
+
+    window.onload = function () {
+      applySitePhotos();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      renderArchive();
+    };
+  </script>
+</body>
+</html>
